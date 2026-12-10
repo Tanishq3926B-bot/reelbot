@@ -4,7 +4,7 @@ import edge_tts
 
 NICHE = os.getenv("NICHE") or "mind-blowing science facts"
 VOICE = os.getenv("VOICE", "en-US-AndrewNeural")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
 PIXABAY_KEY = os.environ["PIXABAY_API_KEY"]
 
