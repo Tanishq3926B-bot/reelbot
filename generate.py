@@ -1,12 +1,12 @@
-"""Zero-budget reel generator: Gemini (script) + edge-tts (voice) + Pexels (footage) + FFmpeg (edit)."""
+"""Zero-budget reel generator: Gemini (script) + edge-tts (voice) + Pixabay (footage) + FFmpeg (edit)."""
 import os, json, re, random, asyncio, subprocess, pathlib, requests
 import edge_tts
 
-NICHE = os.getenv("NICHE", "mind-blowing science facts")
+NICHE = os.getenv("NICHE") or "mind-blowing science facts"
 VOICE = os.getenv("VOICE", "en-US-AndrewNeural")
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
-PEXELS_KEY = os.environ["PEXELS_API_KEY"]
+PIXABAY_KEY = os.environ["PIXABAY_API_KEY"]
 
 OUT = pathlib.Path("output"); OUT.mkdir(exist_ok=True)
 TMP = pathlib.Path("tmp"); TMP.mkdir(exist_ok=True)
@@ -91,19 +91,23 @@ def audio_duration(path):
 
 
 def fetch_clip(keyword, idx):
-    r = requests.get("https://api.pexels.com/videos/search",
-                     headers={"Authorization": PEXELS_KEY},
-                     params={"query": keyword, "orientation": "portrait", "per_page": 6}, timeout=60)
+    r = requests.get("https://pixabay.com/api/videos/",
+                     params={"key": PIXABAY_KEY, "q": keyword[:100], "per_page": 10,
+                             "safesearch": "true"}, timeout=60)
     r.raise_for_status()
-    vids = r.json().get("videos", [])
-    if not vids:
+    hits = r.json().get("hits", [])
+    if not hits:
         return None
-    v = random.choice(vids[:5])
-    files = sorted(v["video_files"], key=lambda x: x.get("height") or 0)
-    good = [f for f in files if (f.get("height") or 0) >= 1280]
-    f = good[0] if good else files[-1]
+    v = random.choice(hits[:6])["videos"]
+    url = None
+    for size in ("large", "medium", "small"):
+        if v.get(size, {}).get("url"):
+            url = v[size]["url"]
+            break
+    if not url:
+        return None
     path = TMP / f"raw{idx}.mp4"
-    with requests.get(f["link"], stream=True, timeout=120) as resp:
+    with requests.get(url, stream=True, timeout=180) as resp:
         resp.raise_for_status()
         with open(path, "wb") as fh:
             for chunk in resp.iter_content(1 << 20):
@@ -120,7 +124,7 @@ def main():
 
     clips = []
     for i, kw in enumerate(data["keywords"]):
-        p = fetch_clip(kw, i) or None
+        p = fetch_clip(kw, i)
         if p:
             clips.append(p)
     if not clips:
