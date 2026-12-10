@@ -1,0 +1,4 @@
+output/
+tmp/
+client_secret.json
+__pycache__/
