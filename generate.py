@@ -65,7 +65,7 @@ def get_script():
     prompt = f"""You write viral YouTube Shorts scripts for a US audience (American English; miles, Fahrenheit and dollars; US pop-culture references welcome).
 Niche: {NICHE}
 Goal: make as many viewers as possible NOT swipe away in the first 3 seconds, and watch to the end.
-Write ONE script that takes 20-28 seconds to speak (55-70 words in total).
+Write ONE script that takes 20-28 seconds to speak (60-75 words in total, never fewer than 60).
 
 HOOK RULES (most important):
 - The very first sentence is the hook: 6-12 words, starting with the single most shocking fact or a direct question. No greetings, no "Did you know", no "Today we", no "Hey guys".
@@ -83,7 +83,7 @@ Return ONLY JSON with these keys:
 "narration": the full spoken script, starting with the hook sentence
 "description": one intriguing line, then a question viewers can answer in the comments
 "hashtags": 5 strings without # (mix broad ones like facts and shorts with topic ones)
-"keywords": 9 English stock-footage search terms (1-3 words each) in story order; the FIRST must be the most visually striking, with movement"""
+"keywords": 9 English stock-footage search terms (1-3 words each), one for each part of the script in order. Each term must be a CONCRETE, filmable thing that matches what is being said at that moment (for example "human eye close up", "brain scan", "city traffic"), never an abstract idea. The FIRST term must match the hook sentence and have movement"""
     data = gemini_json(prompt)
     history.append(data["title"])
     HIST.write_text(json.dumps(history, indent=1))
