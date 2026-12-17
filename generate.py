@@ -78,12 +78,12 @@ HOOK RULES (most important):
 Do NOT repeat these earlier topics: {history[-60:]}
 
 Return ONLY JSON with these keys:
-"title": curiosity title, max 60 characters, no hashtags, no lies
+"title": curiosity title, max 60 characters, no hashtags, it must say the same thing as the hook and match what the video really shows (no exaggerated comparisons the script does not support)
 "hook_text": the hook as 3-7 words of on-screen text, ALL CAPS, max 38 characters
 "narration": the full spoken script, starting with the hook sentence
 "description": one intriguing line, then a question viewers can answer in the comments
 "hashtags": 5 strings without # (mix broad ones like facts and shorts with topic ones)
-"keywords": 9 English stock-footage search terms (1-3 words each), one for each part of the script in order. Each term must be a CONCRETE, filmable thing that matches what is being said at that moment (for example "human eye close up", "brain scan", "city traffic"), never an abstract idea. The FIRST term must match the hook sentence and have movement"""
+"keywords": 9 English stock-footage search terms (1-3 words each), one for each part of the script in order. Each term must be a CONCRETE, filmable thing that matches what is being said at that moment (for example "human eye close up", "brain scan", "city traffic"), never an abstract idea. Prefer real-world footage such as people, nature, space, laboratories and cities; avoid pets, cartoons and 3D characters. The FIRST term must match the hook sentence and have movement"""
     data = gemini_json(prompt)
     history.append(data["title"])
     HIST.write_text(json.dumps(history, indent=1))
