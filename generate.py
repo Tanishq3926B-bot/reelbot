@@ -187,7 +187,7 @@ def fetch_clip(keyword, idx, used):
 def main():
     data = get_script()
     print("Topic:", data["title"], "| Hook:", data["narration"].split(".")[0])
-        voices = [VOICE, VOICE, VOICE, "en-US-ChristopherNeural", "en-US-AvaNeural"]
+    voices = [VOICE, VOICE, VOICE, "en-US-ChristopherNeural", "en-US-AvaNeural"]
     for attempt, name in enumerate(voices):
         globals()["VOICE"] = name
         try:
