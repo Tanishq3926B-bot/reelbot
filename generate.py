@@ -187,7 +187,17 @@ def fetch_clip(keyword, idx, used):
 def main():
     data = get_script()
     print("Topic:", data["title"], "| Hook:", data["narration"].split(".")[0])
-    voice, words = asyncio.run(make_voice(data["narration"]))
+        voices = [VOICE, VOICE, VOICE, "en-US-ChristopherNeural", "en-US-AvaNeural"]
+    for attempt, name in enumerate(voices):
+        globals()["VOICE"] = name
+        try:
+            voice, words = asyncio.run(make_voice(data["narration"]))
+            break
+        except Exception as e:
+            print(f"Voice try {attempt + 1} failed: {e}")
+            if attempt == len(voices) - 1:
+                raise
+            time.sleep(20 * (attempt + 1))
     dur = duration(voice)
     make_captions(words, data["hook_text"], dur)
 
