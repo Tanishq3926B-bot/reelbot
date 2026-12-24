@@ -6,7 +6,7 @@ import edge_tts
 TEST = os.getenv("OFFLINE_TEST") == "1"          # offline self-test, no internet services
 NICHE = os.getenv("NICHE") or "mind-blowing science and human body facts"
 VOICE = os.getenv("VOICE", "en-US-AndrewNeural")  # other US options: en-US-ChristopherNeural, en-US-AvaNeural
-RATE = os.getenv("RATE", "+8%")                   # a slightly faster voice keeps people watching
+RATE = os.getenv("RATE", "+4%")                   # a slightly faster voice keeps people watching
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 MODELS = [MODEL, "gemini-3.1-flash-lite", "gemini-3.8-flash"]   # backups if Google is busy
 GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
@@ -143,7 +143,7 @@ Style: Hook,DejaVu Sans,98,&H0000E6FF,&H000000FF,&H00000000,&H80000000,1,0,0,0,1
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
-    lines = [f"Dialogue: 1,{ass_t(0)},{ass_t(min(2.8, total - 0.2))},Hook,,0,0,0,,{{\\fad(0,250)}}{hook_text.replace('{', '').replace('}', '')}"]
+    lines = []
     chunks = [words[i:i + per] for i in range(0, len(words), per)]
     for i, ch in enumerate(chunks):
         start = 0.0 if i == 0 else ch[0][1]
@@ -202,7 +202,7 @@ def main():
     make_captions(words, data["hook_text"], dur)
 
     used, clips = set(), []
-    for i, kw in enumerate(data["keywords"][:10]):
+    for i, kw in enumerate(data["keywords"][:6]):
         p = fetch_clip(kw, i, used)
         if p:
             clips.append(p)
